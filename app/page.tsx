@@ -4,7 +4,6 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { Backdrop } from "@/components/home/Backdrop";
 import { BitsPreview } from "@/components/home/BitsPreview";
-import { CircuitPreview } from "@/components/home/CircuitPreview";
 import { FourierPreview } from "@/components/home/FourierPreview";
 import { LogicPreview } from "@/components/home/LogicPreview";
 import { BUTTON_PRIMARY, GraphPaper, Logo, PANEL } from "@/components/site/Bench";
@@ -12,7 +11,7 @@ import { BUTTON_PRIMARY, GraphPaper, Logo, PANEL } from "@/components/site/Bench
 export const metadata: Metadata = {
   title: "Eng Sims · Simulators for engineers",
   description:
-    "A digital logic simulator, an analog circuit simulator, a signals & systems calculator and bits & logic tools that show their work. Free, in your browser, no account.",
+    "A digital logic simulator, a signals & systems calculator and bits & logic tools that show their work. Free, in your browser, no account.",
 };
 
 export default function Home() {
@@ -25,7 +24,6 @@ export default function Home() {
         <Logo />
         <nav aria-label="Main" className="flex gap-1 text-sm">
           <NavLink href="/dls">Logic</NavLink>
-          <NavLink href="/acs">Circuits</NavLink>
           <NavLink href="/sss">Signals</NavLink>
           <NavLink href="/calc">Bits &amp; Logic</NavLink>
         </nav>
@@ -37,7 +35,7 @@ export default function Home() {
             Engineering simulators that show their work.
           </h1>
           <p className="mt-5 max-w-xl text-lg text-pretty text-muted">
-            Wire up digital logic or analog circuits and watch every signal, or type a signal and get the exact transform, step
+            Wire up digital logic and watch every signal, or type a signal and get the exact transform, step
             by step. Free, in your browser, no account.
           </p>
         </section>
@@ -50,14 +48,6 @@ export default function Home() {
             facts={["0, 1, Z and X signals", "Buses up to 32 bits", "LEDs, digits and screens"]}
             action="Open the logic simulator"
             preview={<LogicPreview />}
-          />
-          <ToolPanel
-            name="Circuit simulator"
-            route="/acs"
-            blurb="Draw an analog circuit and watch its voltages and currents live, with every part's value yours to set."
-            facts={["R, L, C, transformers and relays", "Diodes, BJTs, FETs and op-amps", "Live scope and examples"]}
-            action="Open the circuit simulator"
-            preview={<CircuitPreview />}
           />
           <ToolPanel
             name="Signals & systems"
