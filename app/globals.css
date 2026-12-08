@@ -108,6 +108,87 @@
   }
 }
 
+/*
+ * The site pages' oscilloscope look (components/site/Bench.tsx): always dark, whatever the
+ * system theme. `.scope` re-points the shared tokens, so everything built on them (panels,
+ * home page previews, the Lissajous background) draws as a scope screen. Each tool is a channel with its
+ * own colour; a tool's card sets --accent and --sig-1 to its channel.
+ */
+.scope {
+  color-scheme: dark;
+  --background: #070b09;
+  --foreground: #dcf7e3;
+  --panel: #0a110d;
+  --line: #1e3427;
+  --muted: #7fa58a;
+  --hover: #12211a;
+  --canvas: #040705;
+  --grid: #183524;
+  --chip: #0b140f;
+  --chip-stroke: #8db89a;
+  --chip-text: #dcf7e3;
+  --wire: #7fa58a;
+  /* Phosphor green, the site accent. */
+  --accent: #4dff9a;
+  --scroll-thumb: #1e3427;
+  --scroll-thumb-hover: #2f5240;
+  --sig-1: #4dff9a;
+  --sig-0: #5a8268;
+  --sig-z: #3ddcf0;
+  --sig-x: #ff5c5c;
+  --plot-surface: #030604;
+  --plot-grid: #0f2117;
+  --plot-grid-major: #183524;
+  --plot-axis: #355a44;
+  --ch1: #f4dc4a;
+  --ch2: #3ddcf0;
+  --ch3: #ff6fd8;
+  background-color: var(--canvas);
+  color: var(--foreground);
+}
+body:has(.scope) {
+  background: #040705;
+}
+.scope ::selection {
+  background: color-mix(in oklab, var(--accent) 35%, transparent);
+}
+/* Phosphor glow on text, on a drawing (put it on the <svg>), and on a hovered button. */
+.scope-glow {
+  text-shadow: 0 0 14px color-mix(in oklab, currentColor 55%, transparent);
+}
+.scope-trace {
+  filter: drop-shadow(0 0 3px color-mix(in oklab, var(--accent) 65%, transparent));
+}
+.scope-button {
+  --glow: var(--accent);
+}
+.scope-button:hover {
+  box-shadow: 0 0 18px -2px color-mix(in oklab, var(--glow) 65%, transparent);
+}
+.scope-scanlines {
+  background: repeating-linear-gradient(to bottom, rgb(0 0 0 / 0.22) 0 1px, transparent 1px 3px);
+}
+/* A block cursor after the headline, blinking like a terminal prompt. */
+.scope-cursor::after {
+  content: "";
+  display: inline-block;
+  width: 0.55em;
+  height: 0.8em;
+  margin-left: 0.12em;
+  background: currentColor;
+  animation: scope-blink 1.1s steps(1) infinite;
+}
+@keyframes scope-blink {
+  50% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scope-cursor::after {
+    animation: none;
+  }
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
@@ -150,88 +231,5 @@ body {
   html,
   * {
     scroll-behavior: smooth;
-  }
-}
-
-/*
- * The home page backdrop (components/home/Backdrop.tsx). Each element sets its own
- * --duration and --delay (negative, so the page opens mid-motion); --peak is a formula's
- * opacity at full brightness and --period how far a trace scrolls before it repeats.
- */
-@keyframes backdrop-rise {
-  from {
-    opacity: 0;
-    transform: translateY(0.75rem);
-  }
-  30%,
-  70% {
-    opacity: var(--peak);
-  }
-  to {
-    opacity: 0;
-    transform: translateY(-1.25rem);
-  }
-}
-/* A pulse crosses in the first two thirds of its cycle and rests, unseen, for the rest. */
-@keyframes backdrop-run-x {
-  from {
-    opacity: 0;
-    transform: translateX(-100%);
-  }
-  8%,
-  58% {
-    opacity: 1;
-  }
-  66%,
-  to {
-    opacity: 0;
-    transform: translateX(0);
-  }
-}
-@keyframes backdrop-run-y {
-  from {
-    opacity: 0;
-    transform: translateY(-100%);
-  }
-  8%,
-  58% {
-    opacity: 1;
-  }
-  66%,
-  to {
-    opacity: 0;
-    transform: translateY(0);
-  }
-}
-@keyframes backdrop-scroll {
-  to {
-    transform: translateX(calc(-1 * var(--period)));
-  }
-}
-.backdrop-rise {
-  --peak: 0.7;
-  opacity: var(--peak);
-  animation: backdrop-rise var(--duration) ease-in-out var(--delay) infinite;
-}
-.backdrop-run-x {
-  opacity: 0;
-  animation: backdrop-run-x var(--duration) ease-in-out var(--delay) infinite;
-}
-.backdrop-run-y {
-  opacity: 0;
-  animation: backdrop-run-y var(--duration) ease-in-out var(--delay) infinite;
-}
-.backdrop-scroll {
-  animation: backdrop-scroll var(--duration) linear infinite;
-}
-/* Formulas and traces hold still. Pulses only make sense moving, so they go. */
-@media (prefers-reduced-motion: reduce) {
-  .backdrop-rise,
-  .backdrop-scroll {
-    animation: none;
-  }
-  .backdrop-run-x,
-  .backdrop-run-y {
-    display: none;
   }
 }

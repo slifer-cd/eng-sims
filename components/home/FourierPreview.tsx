@@ -46,7 +46,7 @@ export function FourierPreview() {
     <div>
       <svg
         viewBox={`0 0 ${BOX.width} ${BOX.height}`}
-        className="w-full"
+        className="scope-trace w-full"
         role="img"
         aria-label={`Fourier series of a square wave using the odd harmonics up to ${highest}`}
       >

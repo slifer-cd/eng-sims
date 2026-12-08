@@ -19,7 +19,7 @@ export function HalfAdderArt({
   return (
     <svg
       viewBox="0 0 360 200"
-      className="w-full"
+      className="scope-trace w-full"
       role="group"
       aria-label={`Half adder circuit: A is ${+a}, B is ${+b}, so the sum is ${+sum} and the carry is ${+carry}`}
     >

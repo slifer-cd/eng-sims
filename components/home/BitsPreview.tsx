@@ -12,7 +12,7 @@ export function BitsPreview() {
   const signed = byte & 0x80 ? byte - 256 : byte;
   return (
     <div>
-      <div role="group" aria-label="Bits of the byte" className="flex justify-center gap-1.5">
+      <div role="group" aria-label="Bits of the byte" className="flex justify-center gap-1 sm:gap-1.5">
         {Array.from({ length: 8 }, (_, i) => {
           const bit = 7 - i;
           const on = (byte >> bit) & 1;
@@ -26,8 +26,8 @@ export function BitsPreview() {
               }}
               aria-label={`Bit ${bit}, ${on}`}
               aria-pressed={!!on}
-              className={`grid h-12 w-9 place-items-center rounded-md border font-mono text-lg transition-colors ${
-                on ? "border-accent bg-accent/15 font-semibold text-accent" : "border-line bg-background text-muted dark:bg-panel"
+              className={`grid h-11 w-8 place-items-center sm:h-12 sm:w-9 rounded-md border font-mono text-lg transition-colors ${
+                on ? "scope-glow border-accent bg-accent/15 font-semibold text-accent" : "border-line bg-panel text-muted"
               } ${bit === 3 ? "mr-2" : ""}`}
             >
               {on}
