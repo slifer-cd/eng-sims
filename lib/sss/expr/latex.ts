@@ -83,7 +83,10 @@ export function toTex(node: Node, opts: TexOptions = {}): string {
       const right = b.k === "neg" || (b.k === "num" && b.v < 0) ? paren(go(b)) : wrap(b, PREC.power);
       const needsDot = /[0-9.]$/.test(left) && /^[0-9.]/.test(right);
       const thin = /[a-z]$/i.test(left) && b.k === "call" ? "\\," : "";
-      return needsDot ? `${left}\\cdot ${right}` : `${left}${thin}${right}`;
+      // A command such as \pi or \omega would swallow a following letter (\pit is one
+      // unknown command, which KaTeX shows as red source text), so a space ends it.
+      const space = !thin && /\\[A-Za-z]+$/.test(left) && /^[A-Za-z]/.test(right) ? " " : "";
+      return needsDot ? `${left}\\cdot ${right}` : `${left}${thin}${space}${right}`;
     }
     case "call": {
       const args = node.args.map(go);

@@ -1,3 +1,4 @@
+import katex from "katex";
 import { describe, expect, it } from "vitest";
 import type { Node } from "./ast";
 import { compile } from "./compile";
@@ -135,6 +136,36 @@ describe("toTex", () => {
     expect(tex("t - (1 - t)")).toBe("t-(1-t)");
     expect(tex("cos(w0 t)")).toBe("\\cos(\\omega_{0}t)");
     expect(tex("u(n-1)", "n")).toBe("u[n-1]");
+  });
+
+  it("ends a command before a letter, so pi t doesn't become \\pit", () => {
+    expect(tex("sin(pi t)")).toBe("\\sin(\\pi t)");
+    expect(tex("2pi t")).toBe("2\\pi t");
+    expect(tex("sin(π t)")).toBe("\\sin(\\pi t)");
+    expect(tex("e^(-alpha t)")).toBe("e^{-\\alpha t}");
+    expect(tex("cos(w t)")).toBe("\\cos(\\omega t)");
+    expect(tex("cos(w0 t)")).toBe("\\cos(\\omega_{0}t)");
+    expect(tex("pi sin(t)")).toBe("\\pi\\,\\sin(t)");
+  });
+
+  it("previews render in strict KaTeX", () => {
+    const inputs: [string, "t" | "s" | "n"][] = [
+      ["sin(pi t)", "t"],
+      ["cos(2 pi t) u(t)", "t"],
+      ["sinc(pi t)", "t"],
+      ["e^(-pi t) u(t)", "t"],
+      ["tau t", "t"],
+      ["alpha beta t", "t"],
+      ["sin(w t + phi)", "t"],
+      ["pi/s", "s"],
+      ["pi s", "s"],
+      ["cos(pi n/4) u(n)", "n"],
+      ["pi n", "n"],
+    ];
+    for (const [text, v] of inputs) {
+      const t = tex(text, v);
+      expect(() => katex.renderToString(t, { throwOnError: true, strict: "ignore" }), `${text} → ${t}`).not.toThrow();
+    }
   });
 });
 
