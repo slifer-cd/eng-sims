@@ -7,7 +7,7 @@ paths:
 
 # Signals & systems simulator (`/sss`)
 
-- `lib/sss/` is pure TS with no React or DOM imports (tests import it directly, with relative imports, since Vitest has no `@/` alias).
+- `lib/sss/` (pure TS, see `overview.md`):
   - `expr/`: tokenizer, parser, AST → LaTeX preview, numeric evaluator. Unknown single letters (or a letter plus digits, `w0`) are parameters with sliders; `r(` is the ramp but a bare `r` is a parameter. `names.ts` is the one table of functions, keypad keys and help text.
   - `signal/`: the exact class. `ExpPoly` is Σ P(t)·e^{λt} (complex rates, polynomials lowest power first); `Signal` is sorted half-open pieces `[from, to)` (bounds may be ±∞) plus impulses. `analyze.ts` maps the AST onto it, keeps sinc/Gaussian as `SpecialTerm`s with table transforms, and returns `numeric` (with a reason) for anything else. Discrete sequences use the same `Signal`, read at integers (`domain: "dt"`; inequalities become integer bounds there, so `u[-n]` includes n = 0).
   - `transforms/`: every transform works piece by piece in closed form. `sdomain.ts` holds `SExpr` (delay groups of partial fractions) and its LaTeX; Laplace's ROC comes from the tails, Fourier is Laplace on the jω axis plus generalized impulses for undamped tails; `convolution.ts` integrates each pair of pieces between limits that are constants or t − c; `series.ts` builds cₖ as one formula in k.

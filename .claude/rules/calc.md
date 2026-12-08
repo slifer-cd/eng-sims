@@ -7,7 +7,7 @@ paths:
 
 # Bits & Logic (`/calc`)
 
-- `lib/calc/` is pure TS with no React or DOM imports (tests use relative imports). Steps reuse `Step` from `lib/sss/steps.ts`; step titles are plain text, lines are LaTeX.
+- `lib/calc/` (pure TS except `store.ts`, see `overview.md`). Steps reuse `Step` from `lib/sss/steps.ts`; step titles are plain text, lines are LaTeX.
   - `bases.ts`, `signed.ts`, `ieee754.ts`: whole numbers are `bigint`s so 64-bit values stay exact. The tsconfig target (ES2017) has no bigint literals: write `BigInt(1)` / `big(1)` or the `B0`/`B1` constants, never `1n`.
   - `ieee754.ts` gets the bits from a `DataView`, the exact stored value from the integer mantissa × 2^e, and the rounding error by comparing exact decimals. float32 input goes through a float64 first (`Number(text)`), so a rare double-rounding case is possible.
   - `logic/expr.ts`: Boolean parser. Precedence is NOT > AND (juxtaposition too) > XOR > OR. Each letter is its own variable (`AB` is A·B), with optional digits (`X1`). The words and/or/xor/not are operators.
